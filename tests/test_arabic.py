@@ -17,6 +17,28 @@ def test_digits_and_repeats():
     assert squeeze_repeats("جداااا", 1) == "جدا"
     assert squeeze_repeats("هههه", 2) == "هه"
 
+
+@pytest.mark.parametrize("src,expected", [
+    ("", ""),
+    ("hello", "hello"),
+    ("مُحَمَّدٌ hello", "محمد hello"),
+    ("ـــــ", ""),
+])
+def test_strip_diacritics_edge_cases(src, expected):
+    assert strip_diacritics(src) == expected
+
+
+@pytest.mark.parametrize("src,keep,expected", [
+    ("", 1, ""),
+    ("hello", 1, "hello"),
+    ("هههههه", 1, "ه"),
+    ("هههههه", 3, "ههه"),
+    ("ـــــ", 2, "ــ"),
+    ("مررررحبا hello", 2, "مررحبا hello"),
+])
+def test_squeeze_repeats_edge_cases(src, keep, expected):
+    assert squeeze_repeats(src, keep=keep) == expected
+
 def test_normalize_arabic_number_separators():
     assert normalize("٣٫١٤ و ١٬٢٣٤") == "3.14 و 1,234"
     assert normalize("٣٫١٤", digits=False) == "٣٫١٤"
